@@ -1,0 +1,19 @@
+name: Build Hello WPF Test
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract source
+        shell: pwsh
+        run: Expand-Archive -Path HelloWpfTest.zip -DestinationPath src
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build
+        run: dotnet build "src/hellowpf/HelloWpfTest.csproj" -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HelloWpfTest-build
+          path: src/hellowpf/bin/**
